@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111a24">
+    <title>PyDesk — Python in your browser</title>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/selection/active-line.min.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="PyDesk home">
+          <span class="brand-mark" aria-hidden="true">Py</span>
+          <span class="brand-name">pydesk</span>
+          <span class="brand-divider"></span>
+          <span class="workspace-name">Untitled.py</span>
+        </a>
+        <div class="toolbar" role="toolbar" aria-label="Editor tools">
+          <button class="tool-button" id="new-button" type="button" title="New file">New</button>
+          <button class="tool-button" id="open-button" type="button" title="Open a Python file">Open</button>
+          <button class="tool-button" id="save-button" type="button" title="Download your Python file">Save</button>
+          <span class="toolbar-divider"></span>
+          <button class="tool-button icon-button" id="font-smaller" type="button" title="Decrease font size" aria-label="Decrease font size">A−</button>
+          <button class="tool-button icon-button" id="font-larger" type="button" title="Increase font size" aria-label="Increase font size">A+</button>
+          <button class="tool-button icon-button" id="theme-button" type="button" title="Toggle light theme" aria-label="Toggle light theme">◐</button>
+          <input id="file-input" type="file" accept=".py,.txt,text/plain" hidden>
+        </div>
+      </header>
+
+      <main class="workbench">
+        <section class="pane editor-pane" aria-label="Python code editor">
+          <div class="pane-heading">
+            <div class="pane-title"><span class="python-dot">●</span><span>main.py</span><span class="modified-indicator" id="modified-indicator" aria-label="Unsaved changes"></span></div>
+            <span class="pane-meta">PYTHON 3</span>
+          </div>
+          <div class="editor-wrap">
+            <textarea id="source" aria-label="Python source code"># Welcome to PyDesk
+# Write Python on the left, then press Run.
+
+def greet(name):
+    return f"Hello, {name}!"
+
+for person in ["world", "Python"]:
+    print(greet(person))
+
+print("\nYour Python code runs right here in the browser.")
+</textarea>
+          </div>
+          <footer class="statusbar">
+            <span id="cursor-position">Ln 1, Col 1</span>
+            <span class="status-spacer"></span>
+            <span>UTF-8</span>
+            <span>Spaces: 4</span>
+          </footer>
+        </section>
+
+        <div class="splitter" aria-hidden="true"></div>
+
+        <section class="pane output-pane" aria-label="Program output">
+          <div class="output-heading">
+            <div class="output-tabs"><span class="active-tab">Output</span><span class="output-runtime" id="runtime-label">Python</span></div>
+            <button class="clear-button" id="clear-output" type="button">Clear</button>
+          </div>
+          <div class="console" id="console" role="log" aria-live="polite" aria-label="Python output">
+            <div class="console-placeholder" id="console-placeholder">
+              <span class="placeholder-icon" aria-hidden="true">›_</span>
+              <span>Your output will appear here</span>
+              <span class="placeholder-hint">Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to run</span>
+            </div>
+          </div>
+          <div class="input-panel">
+            <label class="input-label" for="stdin-input">
+              <span>Program input</span>
+              <span class="input-hint">one line per input() call</span>
+            </label>
+            <textarea id="stdin-input" rows="2" placeholder="Optional input for your program…" spellcheck="false"></textarea>
+          </div>
+        </section>
+      </main>
+
+      <footer class="runbar">
+        <div class="runtime-status"><span class="status-indicator loading" id="status-indicator"></span><span id="status-text">Starting Python…</span></div>
+        <div class="run-controls">
+          <button class="stop-button" id="stop-button" type="button" disabled>Stop</button>
+          <button class="run-button" id="run-button" type="button" disabled><span aria-hidden="true">▶</span><span>Run</span><kbd>Ctrl ↵</kbd></button>
+        </div>
+      </footer>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
