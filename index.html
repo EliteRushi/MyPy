@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#111a24">
-    <title>PyDesk — Python in your browser</title>
+    <title>Rushi's PY 🌍 — Python in your browser</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
@@ -20,21 +20,21 @@
   <body>
     <div class="app-shell">
       <header class="topbar">
-        <a class="brand" href="#" aria-label="PyDesk home">
+        <a class="brand" href="#" aria-label="Rushi's PY home">
           <span class="brand-mark" aria-hidden="true">Py</span>
-          <span class="brand-name">pydesk</span>
+          <span class="brand-name">Rushi's PY 🌍</span>
           <span class="brand-divider"></span>
           <span class="workspace-name">Untitled.py</span>
         </a>
         <div class="toolbar" role="toolbar" aria-label="Editor tools">
           <button class="tool-button" id="new-button" type="button" title="New file">New</button>
-          <button class="tool-button" id="open-button" type="button" title="Open a Python file">Open</button>
+          <button class="tool-button" id="open-button" type="button" title="Open a file">Open</button>
           <button class="tool-button" id="save-button" type="button" title="Download your Python file">Save</button>
           <span class="toolbar-divider"></span>
           <button class="tool-button icon-button" id="font-smaller" type="button" title="Decrease font size" aria-label="Decrease font size">A−</button>
           <button class="tool-button icon-button" id="font-larger" type="button" title="Increase font size" aria-label="Increase font size">A+</button>
           <button class="tool-button icon-button" id="theme-button" type="button" title="Toggle light theme" aria-label="Toggle light theme">◐</button>
-          <input id="file-input" type="file" accept=".py,.txt,text/plain" hidden>
+          <input id="file-input" type="file" multiple hidden>
         </div>
       </header>
 
@@ -45,7 +45,7 @@
             <span class="pane-meta">PYTHON 3</span>
           </div>
           <div class="editor-wrap">
-            <textarea id="source" aria-label="Python source code"># Welcome to PyDesk
+            <textarea id="source" aria-label="Python source code">            # Welcome to Rushi's PY 🌍
 # Write Python on the left, then press Run.
 
 def greet(name):
@@ -69,14 +69,29 @@ print("\nYour Python code runs right here in the browser.")
 
         <section class="pane output-pane" aria-label="Program output">
           <div class="output-heading">
-            <div class="output-tabs"><span class="active-tab">Output</span><span class="output-runtime" id="runtime-label">Python</span></div>
-            <button class="clear-button" id="clear-output" type="button">Clear</button>
+            <div class="output-tabs">
+              <button class="output-tab active-tab" id="output-tab" type="button">Output</button>
+              <button class="output-tab" id="terminal-tab" type="button">Terminal</button>
+              <span class="output-runtime" id="runtime-label">Python</span>
+            </div>
+            <div class="output-actions">
+              <button class="clear-button" id="output-font-smaller" type="button" title="Decrease output font size" aria-label="Decrease output font size">A−</button>
+              <button class="clear-button" id="output-font-larger" type="button" title="Increase output font size" aria-label="Increase output font size">A+</button>
+              <button class="clear-button" id="clear-output" type="button">Clear</button>
+            </div>
           </div>
           <div class="console" id="console" role="log" aria-live="polite" aria-label="Python output">
             <div class="console-placeholder" id="console-placeholder">
               <span class="placeholder-icon" aria-hidden="true">›_</span>
               <span>Your output will appear here</span>
               <span class="placeholder-hint">Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to run</span>
+            </div>
+          </div>
+          <div class="terminal" id="terminal" role="log" aria-live="polite" aria-label="Command terminal" hidden>
+            <div id="terminal-output"></div>
+            <div class="terminal-line">
+              <span class="terminal-prompt" id="terminal-prompt">C:\MyPy&gt;</span>
+              <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal command">
             </div>
           </div>
           <div class="input-panel">
@@ -98,5 +113,12 @@ print("\nYour Python code runs right here in the browser.")
       </footer>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog class="file-preview" id="file-preview">
+      <form method="dialog" class="preview-header">
+        <strong id="preview-title">File preview</strong>
+        <button type="submit" class="clear-button">Close</button>
+      </form>
+      <div class="preview-content" id="preview-content"></div>
+    </dialog>
   </body>
 </html>

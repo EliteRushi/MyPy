@@ -1,4 +1,4 @@
-# PyDesk
+# Rushi's PY 🌍
 
 A static, full-screen Python editor for GitHub Pages. Python runs in the browser through [Pyodide](https://pyodide.org/); no server or account is required.
 
